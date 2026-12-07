@@ -28,7 +28,7 @@ Requirements:
 - A desktop platform supported by Raylib with OpenGL 3.3 or newer (the menu shader uses `#version 330`)
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/SamSayo/YAFC
 cd yafc
 dotnet run --project YAFC                    # open the cartridge menu
 dotnet run --project YAFC path/to/game.yafc  # run a cartridge directly
