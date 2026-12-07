@@ -28,7 +28,7 @@ YAFC — это небольшая фэнтези-консоль и игрово
 - Десктопная платформа, поддерживаемая Raylib, с OpenGL 3.3 или новее (шейдер меню использует `#version 330`)
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/SamSayo/YAFC
 cd yafc
 dotnet run --project YAFC                    # открыть меню выбора картриджа
 dotnet run --project YAFC path/to/game.yafc  # запустить картридж напрямую
