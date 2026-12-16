@@ -519,7 +519,7 @@ namespace YAFC
 
                 _flushTimer = 0f;
                 _stepAccumulator = 0f;
-                _input.Reset();
+                _input.StartLocal(_gameCart.meta.Players);
                 Raylib.SetWindowTitle($"{_gameCart.meta.Id} | {_gameCart.meta.Name} | {_gameCart.meta.Version} | {_gameCart.meta.CanSave}");
             }
             catch (InterpreterException ex)
