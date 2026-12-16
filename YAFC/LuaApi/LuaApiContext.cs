@@ -12,7 +12,7 @@ namespace YAFC.LuaApi
         public required Script Script { get; init; }
         public required CartFileSystem Files { get; init; }
         public required AudioManager Audio { get; init; }
-        public required InputManager Input { get; init; }
+        public required IInput Input { get; init; }
         public required PhysEngine Phys { get; init; }
         public required VramResourceManager Vram { get; init; }
         public SaveRam? Save { get; init; }

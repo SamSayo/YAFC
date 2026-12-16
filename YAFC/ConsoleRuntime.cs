@@ -40,6 +40,8 @@ namespace YAFC
         private const float StepTime = 1f / 60f;
         private const int MaxStepsPerFrame = 5;
 
+        private const int MaxInstructionsPerFrame = 1_000_000;
+
         // Subsystems
         private readonly VramResourceManager _vram = new(16, ScreenW, ScreenH);
         private readonly InputManager _input = new();
@@ -55,6 +57,7 @@ namespace YAFC
         private string _errDesc = string.Empty;
         private string? _cartPath;
         private LoadedGameCart _gameCart;
+        private bool _isCrashed = false;
 
         // Graphics resources
         private Shader _noiseShader;
@@ -63,7 +66,6 @@ namespace YAFC
 
         // Logo state
         private float _logoTimer;
-
 
         // GameCart runtime state
         private Script _luaState;
@@ -572,10 +574,12 @@ namespace YAFC
                 int steps = 0;
                 while (_stepAccumulator >= StepTime && steps < MaxStepsPerFrame)
                 {
+                    if (!_input.BeginStep())
+                        break;
+
                     _stepAccumulator -= StepTime;
                     steps++;
 
-                    _input.BeginStep();
                     _luaState.Globals["deltaTime"] = StepTime;
                     _luaUpdate?.Call();
                 }

@@ -21,6 +21,9 @@ namespace YAFC.GameCarts
         [JsonPropertyName("tile_size")]
         public int TileSize { get; set; } = 16;
 
+        [JsonPropertyName("players")]
+        public int Players { get; set; } = 1;
+
         public bool CanSave => SaveSize > 0 && IsValidId(Id);
 
         public static Metadata Fallback => new()
@@ -89,6 +92,9 @@ namespace YAFC.GameCarts
 
             if (meta.TileSize != 16 && meta.TileSize != 8)
                 throw new GameCartException($"meta.json: tile_size must be 16 or 8, instead of {meta.TileSize}");
+
+            if (meta.Players < 1 || meta.Players > YAFC.Input.InputLimits.MaxPlayers)
+                throw new GameCartException($"meta.json: players must be 1..{YAFC.Input.InputLimits.MaxPlayers}, instead of {meta.Players}");
 
             return meta;
         }
