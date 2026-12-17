@@ -11,6 +11,7 @@ using YAFC.Physics;
 using YAFC.Video;
 using YAFC.LuaApi;
 using YAFC.Input;
+using YAFC.Platform.Dialogs;
 
 namespace YAFC
 {
@@ -380,6 +381,7 @@ namespace YAFC
 
         private void TrySelectCartridge()
         {
+            /*
             DialogResult result = Dialog.FileOpen("yafc,YAFC", null);
 
             if (result.IsError)
@@ -391,10 +393,26 @@ namespace YAFC
 
             if (!result.IsOk)
                 return;
+            */
+            IFileDialogs dialogs = null;
+            unsafe
+            {
+                IntPtr hwnd = OperatingSystem.IsWindows() ? (IntPtr)Raylib.GetWindowHandle() : IntPtr.Zero;
+                dialogs = FileDialogs.Create(hwnd);
+                
+            }
+
+            string? path = dialogs.OpenFile(new[]
+            {
+                new FileFilter("YAFC GameCarts", "yafc")
+            });
+
+            if (path == null)
+                return;
 
             try
             {
-                FileInfo info = new(result.Path);
+                FileInfo info = new(path);
 
                 if (info.Length > MaxCartSize)
                 {
@@ -409,7 +427,7 @@ namespace YAFC
                 }
 
                 _errDesc = string.Empty;
-                _cartPath = result.Path;
+                _cartPath = path;
                 ChangeState(ConsoleScreen.Logo);
             }
             catch (Exception ex)
